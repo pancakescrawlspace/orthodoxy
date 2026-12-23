@@ -109,18 +109,22 @@ alone.
 - **`ocrmypdf -l rus --output-type pdf --optimize 0`**: adds *only* an invisible
   text layer. `--output-type pdf` skips the PDF/A conversion, and
   `--optimize 0` leaves the images byte-for-byte alone. OCR adds some size
-  (Брянчанинов: 5.4 → 7.0 MB).
+  (on a 450-page Russian scan: 5.4 → 7.0 MB).
 - **`qpdf --recompress-flate --compression-level=9 --object-streams=generate`**
   as the last step. It re-compresses every Flate stream at maximum level and
   packs the many small PDF objects (OCR text, fonts, page dictionaries) into
   compressed object streams.
 - **Cover downsampling.** 600 ppi colour covers were re-saved at 200 ppi
-  (JPEG q80). This took Брянчанинов from 9.7 MB to 5.4 MB.
+  (JPEG q80). This took the same Russian scan from 9.7 MB to 5.4 MB, before
+  OCR.
 
-## Example: `dvornik_origins_of_intelligence_services_1974.pdf` (46.0 → 11.3 MB)
+## Example: an illustrated archive.org scan (46.0 → 11.3 MB)
+
+The book in this example is under copyright, so it is not in this repository,
+but the same steps work for any layered archive.org scan.
 
 ```sh
-python3 tools/mrc.py --stretch --chroma 40 --color-frac 0.003 originals/dvornik….pdf d1.pdf
+python3 tools/mrc.py --stretch --chroma 40 --color-frac 0.003 originals/book.pdf d1.pdf
 python3 tools/binarize.py d1.pdf d2.pdf --pages 4-10,14,16-18,21,22,57,115,138,205,250,334,352-355 --gray-pages 115
 python3 tools/bilevel.py --keep-jbig2 d2.pdf d3.pdf
 qpdf --recompress-flate --compression-level=9 --object-streams=generate d3.pdf out.pdf
